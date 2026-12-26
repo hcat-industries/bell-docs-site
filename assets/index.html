@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bell — Docs</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 2rem; background: #0a0a0a; color: #e5e5e5; }
+  h1 { color: #fff; }
+  h2 { color: #a3a3a3; margin-top: 2rem; border-bottom: 1px solid #333; padding-bottom: 0.5rem; }
+  h3 { color: #d4d4d4; margin-top: 1.5rem; }
+  a { color: #60a5fa; }
+  .card { background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 1.5rem; margin: 1rem 0; }
+  code { background: #262626; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 1rem; overflow-x: auto; }
+  ul, ol { line-height: 1.8; }
+  nav { margin-bottom: 2rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  nav a { background: #1a1a1a; border: 1px solid #333; padding: 0.4rem 0.8rem; border-radius: 6px; text-decoration: none; }
+  nav a:hover { background: #262626; }
+</style>
+</head>
+<body>
+<h1>Bell Documentation</h1>
+<p>Bell is a secure chat, voice and community app. It is open source and self-hostable. This site explains how Bell works and how to run it yourself.</p>
+
+<nav>
+  <a href="index.html">Overview</a>
+  <a href="self-hosting.html">Self-hosting</a>
+  <a href="relay.html">Relay</a>
+  <a href="talkalot.html">Talkalot</a>
+  <a href="bots.html">Bots</a>
+  <a href="api.html">API</a>
+</nav>
+
+<h2>What is Bell?</h2>
+<p>Bell gives you end-to-end encrypted chat, voice calls, Moments, Channels and Spaces. It is built on the Talkalot protocol. Identity uses no phone number: two key pairs are made on your device.</p>
+<ul>
+  <li>Handshake: X3DH with signed prekeys and one-time prekeys.</li>
+  <li>Chat encryption: Double Ratchet with XChaCha20-Poly1305.</li>
+  <li>Relay holds encrypted queues and prekey bundles. No account data in plain text.</li>
+</ul>
+
+<h2>Open source and self-hostable</h2>
+<p>Bell is open source under the MIT license. You can read the code, change it, and run your own server. The relay, the web app, the desktop app and the mobile app are all in separate repositories.</p>
+<div class="card">
+  <p><a href="https://github.com/hcat-industries/bell">Bell web app</a></p>
+  <p><a href="https://github.com/hcat-industries/bell-relay">Bell Relay (Node + Cloudflare Worker)</a></p>
+  <p><a href="https://github.com/hcat-industries/talkalot">Talkalot protocol and library</a></p>
+  <p><a href="https://github.com/hcat-industries/bell-desktop">Bell Desktop (Electron)</a></p>
+  <p><a href="https://github.com/hcat-industries/bell-mobile">Bell Mobile (Capacitor)</a></p>
+  <p><a href="https://github.com/hcat-industries/bell-bots">Bell Bots (webhook examples)</a></p>
+</div>
+
+<h2>Getting started</h2>
+<ol>
+  <li>Use <a href="https://bell.cloud.hatcat.me">Bell Cloud</a> if you do not want to host anything.</li>
+  <li>Read <a href="self-hosting.html">Self-hosting</a> to run your own relay.</li>
+  <li>Read <a href="talkalot.html">Talkalot</a> to put the protocol in your own project.</li>
+</ol>
+
+<p style="margin-top:3rem;color:#666;">Bell v0.1.0 (beta) — MIT License</p>
+</body>
+</html>

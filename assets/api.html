@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bell — API</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 2rem; background: #0a0a0a; color: #e5e5e5; }
+  h1, h2 { color: #fff; }
+  h3 { color: #d4d4d4; margin-top: 1.5rem; }
+  a { color: #60a5fa; }
+  .card { background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 1.5rem; margin: 1rem 0; }
+  code { background: #262626; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 1rem; overflow-x: auto; }
+  ul, ol { line-height: 1.8; }
+  nav { margin-bottom: 2rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  nav a { background: #1a1a1a; border: 1px solid #333; padding: 0.4rem 0.8rem; border-radius: 6px; text-decoration: none; }
+</style>
+</head>
+<body>
+<h1>API reference</h1>
+<p>All endpoints live under <code>/v1</code>. The relay is <code>cloud.bell</code>. Authentication uses a Bearer token.</p>
+
+<nav>
+  <a href="index.html">Overview</a>
+  <a href="self-hosting.html">Self-hosting</a>
+  <a href="relay.html">Relay</a>
+  <a href="talkalot.html">Talkalot</a>
+  <a href="bots.html">Bots</a>
+  <a href="api.html">API</a>
+</nav>
+
+<h2>Info</h2>
+<pre>GET /v1/info</pre>
+
+<h2>Accounts and auth</h2>
+<pre>POST /v1/accounts
+POST /v1/auth/login
+POST /v1/auth/logout
+GET  /v1/account/backup
+POST /v1/account/backup</pre>
+
+<h2>Users and bundles</h2>
+<pre>GET  /v1/users?search=
+POST /v1/users/:userId/bundle
+GET  /v1/users/:userId/bundle</pre>
+
+<h2>Mailboxes</h2>
+<pre>POST   /v1/mailboxes/:userId
+GET    /v1/mailboxes/:userId
+DELETE /v1/mailboxes/:userId/:envelopeId</pre>
+
+<h2>Moments</h2>
+<pre>POST /v1/moments
+GET  /v1/moments
+GET  /v1/moments/:id</pre>
+
+<h2>Invites</h2>
+<pre>POST /v1/invites
+GET  /v1/invites
+POST /v1/invites/:id/accept
+POST /v1/invites/:id/decline</pre>
+
+<h2>Bots</h2>
+<pre>GET  /v1/bots
+POST /v1/bot/inbox
+GET  /v1/bot/messages
+GET  /v1/bot/updates
+POST /v1/bot/reply  (header: x-bot-token)</pre>
+
+<h2>Admin</h2>
+<pre>GET  /v1/admin/settings
+POST /v1/admin/settings
+GET  /v1/admin/bots
+POST /v1/admin/bots
+DELETE /v1/admin/bots/:id
+GET  /v1/admin/bot/updates
+POST /v1/admin/bot/updates
+DELETE /v1/admin/bot/updates/:id
+GET  /v1/admin/bot/inbox
+POST /v1/admin/bot/inbox/read
+DELETE /v1/admin/bot/inbox/:id</pre>
+
+<h2>Other</h2>
+<pre>GET  /v1/settings/public
+GET  /v1/config
+GET  /v1/gifs/search?q=
+POST /v1/ai/chat</pre>
+
+<p style="margin-top:3rem;color:#666;">Bell v0.1.0 (beta) — MIT License</p>
+</body>
+</html>

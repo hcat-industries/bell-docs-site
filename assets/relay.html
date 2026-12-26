@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bell — Relay</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 2rem; background: #0a0a0a; color: #e5e5e5; }
+  h1, h2 { color: #fff; }
+  h3 { color: #d4d4d4; margin-top: 1.5rem; }
+  a { color: #60a5fa; }
+  .card { background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 1.5rem; margin: 1rem 0; }
+  code { background: #262626; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 1rem; overflow-x: auto; }
+  ul, ol { line-height: 1.8; }
+  nav { margin-bottom: 2rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  nav a { background: #1a1a1a; border: 1px solid #333; padding: 0.4rem 0.8rem; border-radius: 6px; text-decoration: none; }
+</style>
+</head>
+<body>
+<h1>The Bell Relay</h1>
+<p>The relay is the server that stores encrypted queues and prekey bundles. The main relay is <code>cloud.bell</code>, run by Hatcat. You can run your own.</p>
+
+<nav>
+  <a href="index.html">Overview</a>
+  <a href="self-hosting.html">Self-hosting</a>
+  <a href="relay.html">Relay</a>
+  <a href="talkalot.html">Talkalot</a>
+  <a href="bots.html">Bots</a>
+  <a href="api.html">API</a>
+</nav>
+
+<h2>Two implementations</h2>
+<ul>
+  <li><code>bell-relay/src/server.mjs</code> — a Node.js HTTP server with a JSON file store. Good for local use and small teams.</li>
+  <li><code>bell-relay/src/worker.mjs</code> — a Cloudflare Worker with a D1 database. Good for the public cloud relay.</li>
+</ul>
+<p>Both implement the same <code>/v1</code> API.</p>
+
+<h2>What the relay stores</h2>
+<ul>
+  <li>Accounts: username, user id, password hash, salt, encrypted backup.</li>
+  <li>Prekey bundles: signing key, DH key, signed prekey, one-time prekey.</li>
+  <li>Mailboxes: encrypted envelopes waiting to be picked up.</li>
+  <li>Moments: encrypted posts with a short lifetime.</li>
+  <li>Settings: logo, background, theme, GIF key, AI key, bot config.</li>
+  <li>Invites, bot inbox, custom bots, bot updates, bot messages.</li>
+</ul>
+<p>Messages are end-to-end encrypted. The relay only moves ciphertext.</p>
+
+<h2>D1 schema (worker)</h2>
+<p>The worker creates these tables on first request: <code>accounts</code>, <code>tokens</code>, <code>bundles</code>, <code>mailboxes</code>, <code>moments</code>, <code>settings</code>, <code>invites</code>, <code>bot_inbox</code>, <code>bots</code>, <code>bot_updates</code>, <code>bot_messages</code>.</p>
+
+<h2>Admin</h2>
+<p>The first account created on a relay becomes admin. The username <code>gabz</code> is always admin. Admins can set the bot account, send bot updates, create custom bots, and set branding, GIF and AI keys.</p>
+<p>The relay also serves a small HTML admin page at <code>/admin</code> for the GIF key.</p>
+
+<h2>Environment (worker)</h2>
+<ul>
+  <li><code>DB</code> — D1 database binding.</li>
+  <li><code>GIF_API_KEY</code> — optional Giphy/Tenor key (can also be set in settings).</li>
+  <li><code>BELL_RELAY_ADMIN_TOKEN</code> — optional admin token for the GIF key page.</li>
+</ul>
+
+<p style="margin-top:3rem;color:#666;">Bell v0.1.0 (beta) — MIT License</p>
+</body>
+</html>

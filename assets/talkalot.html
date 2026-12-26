@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bell — Talkalot</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 2rem; background: #0a0a0a; color: #e5e5e5; }
+  h1, h2 { color: #fff; }
+  h3 { color: #d4d4d4; margin-top: 1.5rem; }
+  a { color: #60a5fa; }
+  .card { background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 1.5rem; margin: 1rem 0; }
+  code { background: #262626; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 1rem; overflow-x: auto; }
+  ul, ol { line-height: 1.8; }
+  nav { margin-bottom: 2rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  nav a { background: #1a1a1a; border: 1px solid #333; padding: 0.4rem 0.8rem; border-radius: 6px; text-decoration: none; }
+</style>
+</head>
+<body>
+<h1>Talkalot protocol</h1>
+<p>Talkalot is the protocol that Bell is built on. It gives you end-to-end encrypted messaging with no phone number. You can use the Talkalot library in your own project.</p>
+
+<nav>
+  <a href="index.html">Overview</a>
+  <a href="self-hosting.html">Self-hosting</a>
+  <a href="relay.html">Relay</a>
+  <a href="talkalot.html">Talkalot</a>
+  <a href="bots.html">Bots</a>
+  <a href="api.html">API</a>
+</nav>
+
+<h2>How it works</h2>
+<ol>
+  <li>Each device makes two key pairs: a signing key and a DH key.</li>
+  <li>Devices publish a prekey bundle (signed prekey + one-time prekey) to the relay.</li>
+  <li>To start a chat, the sender runs X3DH against the receiver's bundle. This makes a shared secret.</li>
+  <li>The shared secret seeds a Double Ratchet. Every message advances the ratchet.</li>
+  <li>Messages are encrypted with XChaCha20-Poly1305. The relay only sees ciphertext.</li>
+  <li>Keys and sessions live on the device. The relay holds an encrypted backup for recovery.</li>
+</ol>
+
+<h2>Use Talkalot in your project</h2>
+<p>The reference library is at <a href="https://github.com/hcat-industries/talkalot">github.com/hcat-industries/talkalot</a>.</p>
+<pre>npm install talkalot</pre>
+<p>Basic flow:</p>
+<pre>// 1. Create an identity on the device.
+const identity = await createIdentity()
+
+// 2. Register the account on a relay.
+await register(relayUrl, username, password, identity)
+
+// 3. Publish a prekey bundle.
+await publishBundle(relayUrl, identity, bundle)
+
+// 4. Start a session with a contact's bundle.
+const session = await x3dh(identity, contactBundle)
+
+// 5. Encrypt and send.
+const envelope = await ratchetEncrypt(session, text)
+await send(relayUrl, contactUserId, envelope)</pre>
+<p>The library handles key storage, ratchet state and backup sealing. You provide the UI and the relay URL.</p>
+
+<h2>Bring your own relay</h2>
+<p>Talkalot works with any relay that implements the <code>/v1</code> API. You can use Bell Cloud, your own bell-relay, or a third-party relay.</p>
+
+<h2>License</h2>
+<p>Talkalot is MIT licensed. You can use it in commercial projects.</p>
+
+<p style="margin-top:3rem;color:#666;">Bell v0.1.0 (beta) — MIT License</p>
+</body>
+</html>

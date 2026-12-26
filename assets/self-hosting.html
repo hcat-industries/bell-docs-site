@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bell — Self-hosting</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 2rem; background: #0a0a0a; color: #e5e5e5; }
+  h1, h2 { color: #fff; }
+  h3 { color: #d4d4d4; margin-top: 1.5rem; }
+  a { color: #60a5fa; }
+  .card { background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 1.5rem; margin: 1rem 0; }
+  code { background: #262626; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 1rem; overflow-x: auto; }
+  ul, ol { line-height: 1.8; }
+  nav { margin-bottom: 2rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  nav a { background: #1a1a1a; border: 1px solid #333; padding: 0.4rem 0.8rem; border-radius: 6px; text-decoration: none; }
+</style>
+</head>
+<body>
+<h1>Self-hosting Bell</h1>
+<p>Bell is self-hostable. You can run your own relay and point the app at it. The relay holds encrypted queues and prekey bundles. It never sees plain text messages.</p>
+
+<nav>
+  <a href="index.html">Overview</a>
+  <a href="self-hosting.html">Self-hosting</a>
+  <a href="relay.html">Relay</a>
+  <a href="talkalot.html">Talkalot</a>
+  <a href="bots.html">Bots</a>
+  <a href="api.html">API</a>
+</nav>
+
+<h2>What you need</h2>
+<ul>
+  <li>Node.js 20 or newer.</li>
+  <li>The bell-relay repository.</li>
+  <li>A place to store the data file (local disk or a volume).</li>
+</ul>
+
+<h2>Run the local relay</h2>
+<pre>git clone https://github.com/hcat-industries/bell-relay
+cd bell-relay
+npm install
+node src/server.mjs</pre>
+<p>The relay starts on port 8787 by default. Open <code>http://127.0.0.1:8787</code> for the admin page.</p>
+
+<h2>Run the web app against your relay</h2>
+<pre>git clone https://github.com/hcat-industries/bell
+cd bell
+npm install
+npm run dev</pre>
+<p>In the app, set the server address to your relay URL (for example <code>http://127.0.0.1:8787</code>) when you sign up or log in. An empty server address means "this same origin".</p>
+
+<h2>Deploy to Cloudflare Workers</h2>
+<p>The relay also ships as a Cloudflare Worker with D1 storage. See <a href="relay.html">Relay</a> for the D1 schema and the worker entry point.</p>
+<pre>npx wrangler deploy</pre>
+<p>Set the D1 binding named <code>DB</code> in your wrangler config. The worker runs <code>ensureSchema</code> on first request.</p>
+
+<h2>Make your relay the default</h2>
+<p>To make your relay the default for your users, change the default server URL in the app build, or host the app next to the relay so an empty address resolves to your server.</p>
+
+<h2>Notes</h2>
+<ul>
+  <li>The first account created on a relay becomes the admin.</li>
+  <li>The username <code>gabz</code> is always treated as admin.</li>
+  <li>The relay stores encrypted backups and prekey bundles. It cannot read messages.</li>
+</ul>
+
+<p style="margin-top:3rem;color:#666;">Bell v0.1.0 (beta) — MIT License</p>
+</body>
+</html>

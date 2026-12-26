@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bell — Bots</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 2rem; background: #0a0a0a; color: #e5e5e5; }
+  h1, h2 { color: #fff; }
+  h3 { color: #d4d4d4; margin-top: 1.5rem; }
+  a { color: #60a5fa; }
+  .card { background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 1.5rem; margin: 1rem 0; }
+  code { background: #262626; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 1rem; overflow-x: auto; }
+  ul, ol { line-height: 1.8; }
+  nav { margin-bottom: 2rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  nav a { background: #1a1a1a; border: 1px solid #333; padding: 0.4rem 0.8rem; border-radius: 6px; text-decoration: none; }
+</style>
+</head>
+<body>
+<h1>Bots</h1>
+<p>Bots can send updates (broadcasts) to users. Admins can create custom bots with webhooks.</p>
+
+<nav>
+  <a href="index.html">Overview</a>
+  <a href="self-hosting.html">Self-hosting</a>
+  <a href="relay.html">Relay</a>
+  <a href="talkalot.html">Talkalot</a>
+  <a href="bots.html">Bots</a>
+  <a href="api.html">API</a>
+</nav>
+
+<h2>Official bot</h2>
+<p>The official bot username is set in admin settings. It sends welcome and help messages to new users.</p>
+
+<h2>Custom bots</h2>
+<p>Create a custom bot in the admin panel. Set a name, avatar, welcome, help and webhook URL. The relay posts a JSON event to the webhook when a user sends a message to that bot.</p>
+<pre>{
+  "event": "bot.message",
+  "bot": "mybot",
+  "from": "alice",
+  "text": "hello",
+  "at": 1730000000000
+}</pre>
+
+<h2>Bot reply API</h2>
+<p>A custom bot replies with its token:</p>
+<pre>POST /v1/bot/reply
+Header: x-bot-token: &lt;token&gt;
+Body: { "to": "username", "text": "reply text" }</pre>
+
+<h2>Bot updates</h2>
+<p>Admins send updates that all users see in their chat with that bot. Poll <code>/v1/bot/updates</code> to receive them.</p>
+
+<h2>Example bot</h2>
+<p>See the <a href="https://github.com/hcat-industries/bell-bots">bell-bots</a> repository for a working webhook bot in Node.js.</p>
+
+<p style="margin-top:3rem;color:#666;">Bell v0.1.0 (beta) — MIT License</p>
+</body>
+</html>
